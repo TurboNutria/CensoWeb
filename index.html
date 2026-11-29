@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4A5565">
+<title>On votar el 29N?</title>
+<meta name="description" content="Eleccions del 29N: troba la teva mesa i el teu col·legi electoral a Catalunya.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="On votar el 29N?">
+<meta property="og:description" content="Troba la teva mesa i el teu col·legi electoral a Catalunya amb l'adreça i la inicial del primer cognom.">
+<meta property="og:locale" content="ca_ES">
+<style>
+/* Paleta neutra: grisos pissarra, sense colors de cap partit */
+:root{
+  --acc:#4A5565; --acc-d:#2F3742; --acc-l:#C9D0D9; --acc-xl:#EEF1F4;
+  --grad:linear-gradient(165deg,#3A4350 0%,#566173 55%,#7C8796 100%);
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#1C2026; --muted:#5E6672; --line:#DCE0E5;
+  --field:#F7F8FA; --ph:#9AA2AD;
+  --shadow:0 18px 50px -18px rgba(28,32,38,.32),0 2px 6px rgba(28,32,38,.06);
+  --warn:#9A4B0B; --warn-bg:#FDF1DE;
+}
+@media (prefers-color-scheme:dark){
+  :root{--acc:#8E99A8; --acc-d:#C3CBD5; --acc-l:#3A424D; --acc-xl:#20252C;
+    --grad:linear-gradient(165deg,#262C34 0%,#38414D 55%,#4F5966 100%);
+    --bg:#121417; --card:#1A1D22; --ink:#E7E9EC; --muted:#9AA1AB; --line:#2C3138;
+    --field:#15181C; --ph:#6B737E; --shadow:0 18px 50px -18px rgba(0,0,0,.7);
+    --warn:#F2C46B; --warn-bg:#33270F;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.pag{min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px);display:flex;flex-direction:column}
+
+/* Capçalera */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--grad);padding:calc(28px + env(safe-area-inset-top)) 20px 88px}
+.hero-in{max-width:488px;margin:0 auto;position:relative;z-index:1}
+.urna{position:absolute;right:-40px;top:calc(-22px + env(safe-area-inset-top));width:260px;height:260px;color:#fff;opacity:.16;transform:rotate(-10deg);pointer-events:none}
+.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+h1{font-weight:800;font-size:clamp(34px,10.5vw,44px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px}
+.sub{margin:0;font-size:17px;max-width:30ch;opacity:.88}
+body:has(#res.on) .sub{display:none}
+
+/* Contingut */
+main{flex:1;width:100%;max-width:520px;margin:-60px auto 0;padding:0 16px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px 20px;border:1px solid var(--line)}
+.field{margin-bottom:16px;position:relative}
+label{display:block;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 7px 4px}
+.inp{width:100%;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:18px;padding:0 16px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.inp::placeholder{color:var(--ph)}
+#carrer::placeholder{font-size:15px}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);background:var(--card)}
+.inp.ok{border-color:var(--acc)}
+.inp.inicial{width:96px;text-align:center;font-size:24px;font-weight:700;text-transform:uppercase}
+.inp.inicial::placeholder{font-size:16px;font-weight:400;text-transform:none}
+.ajuda{display:block;margin:6px 2px 0;font-size:13.5px;color:var(--muted)}
+
+/* Suggeriments */
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;z-index:10;max-height:290px;overflow:auto;display:none}
+.sug.on{display:block}
+.sug li{padding:11px 12px;border-radius:10px;cursor:pointer;font-size:16.5px}
+.sug li b{font-weight:700}
+.sug li small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.sug li.act,.sug li:hover{background:var(--acc-xl)}
+.sug .none{color:var(--muted);cursor:default}
+.sug .none:hover{background:none}
+
+.btn{width:100%;height:58px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:19px;color:#fff;cursor:pointer;background:var(--acc-d);box-shadow:0 10px 24px -12px rgba(20,24,30,.6);transition:transform .1s,background .15s;margin-top:6px}
+@media (prefers-color-scheme:dark){.btn{background:#5A6575}}
+.btn:hover{background:var(--acc)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.a:focus-visible,.lnk:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.priv{display:flex;gap:10px;align-items:flex-start;margin:16px 2px 0;font-size:13.5px;color:var(--muted)}
+.priv svg{flex:none;margin-top:1px}
+.err{display:none;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:15px}
+.err.on{display:block}
+
+/* Resultat */
+#res{display:none}
+#res.on{display:block;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.where{font-size:16px;margin:0 0 14px;line-height:1.35}
+.where b{font-weight:700}
+.vot{background:var(--acc-xl);border:1.5px solid var(--acc-l);border-radius:18px;padding:16px 16px 14px;margin-bottom:6px}
+.vot .dist{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
+.vot .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vot .t{background:var(--card);border-radius:14px;padding:12px 14px 14px;text-align:center;box-shadow:0 8px 18px -12px rgba(28,32,38,.4)}
+.vot .t.m{background:var(--acc-d);color:#fff}
+@media (prefers-color-scheme:dark){.vot .t.m{background:#5A6575}}
+.vot .l{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.vot .n{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.vot .n.sm{font-size:38px;line-height:64px}
+.vot .c{font-size:16.5px;margin-top:12px;text-align:center}
+.vot .c b{font-weight:800}
+.local{padding:16px 4px 4px}
+.local .k{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.local .nom{font-size:23px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.local .adr{font-size:17px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.acts .a{padding:0 10px;white-space:nowrap}
+.a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.a.w{grid-column:1/-1}
+.a.p{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
+@media (prefers-color-scheme:dark){.a.p{background:#5A6575;border-color:#5A6575}}
+.a.s{background:var(--acc-xl);border-color:var(--acc-l);color:var(--ink)}
+.sh{grid-column:1/-1;border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.sh[hidden],.pane[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);padding:4px;border-radius:12px;margin-bottom:12px}
+.tab{height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pane{text-align:center}
+.pane p{margin:10px 0 2px;font-size:15px}
+.qrimg{width:min(240px,70vw);aspect-ratio:1;margin:0 auto;background:#fff;padding:10px;border-radius:12px}
+.qrimg svg{width:100%;height:100%;display:block}
+.url{font-size:14px;word-break:break-all;background:var(--field);border-radius:10px;padding:10px;margin-bottom:10px;text-align:left}
+.row2{display:flex;gap:8px}
+.row2 .a{flex:1;height:46px;font-size:15px}
+.lnk{display:block;margin:14px auto 0;padding:8px 12px;border:0;background:none;font:inherit;font-weight:600;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin:16px 4px 0}
+.alt{margin-top:12px;padding:14px;border-radius:14px;background:var(--acc-xl);font-size:15px}
+.alt ul{margin:8px 0 0;padding-left:18px}
+
+/* Peu */
+.privinfo{width:calc(100% - 32px);max-width:488px;margin:0 auto;font-size:12px;line-height:1.5;color:var(--muted);padding:18px 0 calc(24px + env(safe-area-inset-bottom))}
+.privinfo h2{font-size:13px;font-weight:700;margin:0 0 6px;text-align:center}
+.privinfo p{margin:0 0 6px}
+.privinfo .font{text-align:center;margin-top:10px;opacity:.8}
+
+body.amb-res #form{display:none}
+@media (max-width:699px){.hero{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:80px}.sub{display:none}}
+@media (min-width:700px){
+  .hero{padding-top:48px;padding-bottom:104px}
+  .urna{right:calc(50% - 560px);top:-40px;width:400px;height:400px}
+  h1{font-size:54px}
+  main{margin-top:-76px}
+  .card{padding:30px 28px 26px}
+}
+@media (min-width:900px){
+  body.amb-res main{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1040px;align-items:start}
+  body.amb-res #form{display:block}
+  body.amb-res .hero-in{max-width:1008px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pag">
+<header class="hero">
+  <svg class="urna" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M24 26V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v19" fill="currentColor" fill-opacity=".35"/>
+    <path d="M28 13l4 4 6-7"/>
+    <path d="M8 26h48l-3 32a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".18"/>
+  </svg>
+  <div class="hero-in">
+    <span class="tag">Eleccions · 29 de novembre</span>
+    <h1>On votar el 29N?</h1>
+    <p class="sub">Troba la teva mesa i el teu col·legi electoral en uns segons.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="form">
+    <div class="err" id="err" role="alert"></div>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="carrer">Adreça</label>
+        <input class="inp" id="carrer" type="text" inputmode="search" enterkeyhint="next" placeholder="Carrer Major, 12, Vic" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+        <ul class="sug" id="sug" role="listbox"></ul>
+      </div>
+      <div class="field">
+        <label for="cog">Inicial del primer cognom</label>
+        <input class="inp inicial" id="cog" type="text" maxlength="1" enterkeyhint="search" placeholder="Ex.: P" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="cog-ajuda">
+        <small class="ajuda" id="cog-ajuda">Només la primera lletra. Per exemple, si et dius Puig, escriu P.</small>
+      </div>
+      <button class="btn" id="go" type="submit">Troba el meu col·legi</button>
+    </form>
+    <p class="priv">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>No recollim ni desem cap dada. La cerca es fa al navegador del teu dispositiu.</span>
+    </p>
+  </section>
+
+  <section class="card" id="res" aria-live="polite"></section>
+</main>
+</div>
+
+<section class="privinfo">
+  <h2>Informació sobre privacitat</h2>
+  <p>Aquesta aplicació permet localitzar la mesa i el col·legi electoral a partir de l'adreça i la inicial del primer cognom.</p>
+  <p>La consulta es fa exclusivament al navegador del dispositiu, sense transmetre ni emmagatzemar les dades introduïdes en cap servidor.</p>
+  <p>Fonts d'informació: carrerer electoral de l'INE (juny de 2026) i publicacions oficials de meses i locals electorals del BOP.</p>
+  <p>Aquesta web no utilitza galetes (cookies) ni eines d'analítica.</p>
+  <p>L'aplicació té caràcter informatiu i no substitueix els canals oficials de consulta de l'Oficina del Cens Electoral.</p>
+  <p class="font" id="font"></p>
+</section>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  "use strict";
+  var IDX=null, MUNIS=[], streets=[], M={}, chosen=null, act=-1, list=[], curNum=null;
+  var $=function(id){return document.getElementById(id)};
+  // Exemple de la casella d'adreça, a l'atzar a cada visita
+  var EXEMPLES=["Carrer Major, 12, Vic","Carrer Muntaner, 240, Barcelona","Rambla Nova, 30, Tarragona","Carrer Nou, 8, Girona",
+    "Avinguda de Blondel, 20, Lleida","Carrer Gran de Gracia, 100, Barcelona","Rambla, 45, Sabadell","Carrer de la Riera, 60, Mataró",
+    "Carrer Born, 10, Manresa","Rambla Egara, 150, Terrassa","Plaça Major, 3, Vic","Carrer Major, 25, Lleida"];
+  function exemple(){return EXEMPLES[Math.floor(Math.random()*EXEMPLES.length)]}
+  var inC=$("carrer"), inG=$("cog"), sug=$("sug"), err=$("err"), res=$("res"), form=$("form");
+  inC.placeholder=exemple();
+
+  // Normalitza: minúscules, sense accents, sense puntuació
+  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/l[·.]l/g,"l").replace(/[^a-z0-9ñç ]+/g," ").replace(/\s+/g," ").trim()}
+  var STOP={"carrer":1,"c":1,"de":1,"del":1,"dels":1,"la":1,"les":1,"el":1,"els":1,"d":1,"l":1,"i":1,"avinguda":1,"av":1,"passeig":1,"pg":1,"placa":1,"pl":1,"ronda":1,"travessera":1,"passatge":1,"ptge":1,"baixada":1,"carretera":1,"ctra":1,"cami":1,"rambla":1,"jardins":1,"jardi":1,"placeta":1,"costa":1,"escales":1,"pujada":1,"riera":1,"torrent":1,"avda":1,"cr":1,"masia":1,"urbanitzacio":1,"rbla":1,"rda":1,"calle":1,"cl":1,"avenida":1,"paseo":1,"plaza":1,"pza":1,"pasaje":1,"trav":1,"via":0};
+  // Tipus de via escrit per l'usuari -> com comença el nom oficial
+  var TIPUS={"carrer":"carrer","c":"carrer","calle":"carrer","cl":"carrer","avinguda":"avinguda","av":"avinguda","avda":"avinguda","avenida":"avinguda",
+    "passeig":"passeig","pg":"passeig","paseo":"passeig","placa":"placa","pl":"placa","plaza":"placa","pza":"placa","rambla":"rambla","rbla":"rambla",
+    "ronda":"ronda","rda":"ronda","passatge":"passatge","ptge":"passatge","pasaje":"passatge","travessera":"travessera","trav":"travessera",
+    "carretera":"carretera","ctra":"carretera","cami":"cami","placeta":"placeta","baixada":"baixada","riera":"riera","torrent":"torrent"};
+  // Paraules en castellà o abreujades que el cens escriu d'una altra manera
+  var ALIES={"mayor":"major","san":"sant","nueva":"nova","nuevo":"nou","iglesia":"esglesia","fuente":"font","puente":"pont","bcn":"barcelona"};
+  function tipusDe(q){var w=norm(q).split(" ")[0];return TIPUS[w]||null}
+  function alies(q){return norm(q).split(" ").map(function(w){return ALIES[w]||w}).join(" ")}
+  function key(s){return norm(s).split(" ").filter(function(w){return w && !STOP[w]}).join(" ")}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function showErr(m){err.innerHTML=m;err.classList.add("on")}
+  function clearErr(){err.classList.remove("on")}
+
+  // Dades: índex de carrers de tot Catalunya + un fitxer per municipi
+  fetch("dades/index.json").then(function(r){return r.json()}).then(function(d){
+    IDX=d;
+    d.municipis.forEach(function(m,mi){
+      MUNIS.push({code:m[0],name:m[1],n:norm(m[1]),k:key(m[1]),c:norm(m[1]).replace(/ /g,""),ck:key(m[1]).replace(/ /g,"")});
+      var sc={}; (m[3]||[]).forEach(function(i){sc[i]=1}); // cases i finques sense carrer ni número
+      m[2].forEach(function(nom,pos){streets.push({n:nom,k:key(nom),full:norm(nom),mi:mi,pos:pos,sc:!!sc[pos]})});
+    });
+    if(d.font&&$("font")) $("font").textContent=d.font;
+    carrega("019").then(function(){ if(inC.value) render(); });
+    fromUrl();
+  }).catch(function(){showErr("No s'han pogut carregar les dades. Torna-ho a provar d'aquí a una estona.")});
+  function carrega(code){
+    if(M[code]) return Promise.resolve(M[code]);
+    return fetch("dades/m/"+code+".json").then(function(r){return r.json()}).then(function(d){M[code]=d;return d});
+  }
+  function muniOf(s){return MUNIS[s.mi]}
+
+  // EMD i nuclis grans: si s'escriuen després del número, es busca al seu municipi
+  // ('Sant Francesc 10 Valldoreix' = 'Sant Francesc 10 Sant Cugat del Vallès')
+  var EMD={"valldoreix":"Sant Cugat del Vallès","mira sol":"Sant Cugat del Vallès","mirasol":"Sant Cugat del Vallès","bellaterra":"Cerdanyola del Vallès",
+    "jesus":"Tortosa","campredo":"Tortosa","bitem":"Tortosa","els reguers":"Tortosa","reguers":"Tortosa",
+    "miami platja":"Mont-roig del Camp","segur de calafell":"Calafell","empuriabrava":"Castelló d'Empúries","l estartit":"Torroella de Montgrí","estartit":"Torroella de Montgrí",
+    "coma ruga":"El Vendrell","comarruga":"El Vendrell","vilafortuny":"Cambrils","sant antoni de calonge":"Calonge i Sant Antoni","llerona":"Les Franqueses del Vallès",
+    "corro d avall":"Les Franqueses del Vallès","palaudaries":"Lliçà d'Amunt","bonmati":"Sant Julià del Llor i Bonmatí"};
+  // també a mig escriure ('Valldorei'): si les lletres (5 o més) només encaixen amb un nom de la llista
+  function emd(t){ var k=norm(t).replace(/^(a|de|d|en) /,""); if(EMD[k]) return EMD[k];
+    if(k.length<5) return t; var ms={}; Object.keys(EMD).forEach(function(x){ if(x.indexOf(k)===0) ms[EMD[x]]=1 });
+    var l=Object.keys(ms); return l.length===1?l[0]:t; }
+  // Municipi escrit a l'adreça: "Major 5 Vic", "Rambla 12, Sabadell"
+  function findMuni(text,exact){
+    var t=alies(text).replace(/\b\d{5}\b/g," ").replace(/\s+/g," ").trim().replace(/^(a|de|d|en) /,""), k=key(t), out=[];
+    if(!t) return null;
+    // nom exacte primer: 'La Riera de Gaià' no ha de portar també a Gaià ('riera' és un tipus de via)
+    MUNIS.forEach(function(m,mi){ if(m.n===t) out.push(mi) });
+    if(!out.length) MUNIS.forEach(function(m,mi){ if(k&&m.k===k) out.push(mi) });
+    if(!out.length){
+      // 'Pals Girona', 'Vic (Barcelona)': treu la província del final
+      var t2=t.replace(/ (barcelona|girona|lleida|tarragona)$/,"");
+      if(t2!==t&&t2) return findMuni(t2,exact);
+    }
+    if(out.length||exact) return out;
+    if(t.length<4) return [];
+    var tc=t.replace(/ /g,""), kc=k.replace(/ /g,"");
+    MUNIS.forEach(function(m,mi){ if(m.n.indexOf(t)===0||(k&&m.k.indexOf(k)===0)||m.c.indexOf(tc)===0||(kc&&m.ck.indexOf(kc)===0)) out.push(mi) });
+    return out;
+  }
+  // "Carrer Muntaner, 240" -> {street, num, muni}
+  // Paraules que van després del número i no són el municipi: bis, escala, pis, porta...
+  var DESPRES=/^(?:bis|ter|esc(?:ala)?\.?|escalera|pis|piso|planta|porta|puerta|bxs?\.?|baixos|bajos?|atic|àtic|atico|ático|pral\.?|principal|entl?\.?|entresol|dreta|esquerra|dr\.?|esq\.?|izq(?:da)?\.?|izquierda|dcha\.?|derecha|\d{1,2}\s?(?:r|n|t|a|o|º|ª|er|on|rt|é|e)?\.?)(?=[\s,]|$)/i;
+  function treuDespres(t){ var r=t, ant; do{ ant=r; r=r.replace(DESPRES,"").replace(/^[\s,º°ª.\-]+/,""); }while(r!==ant&&r); return r; }
+  function parse(q){
+    // l'any d'una data forma part del nom ('Carrer 1 de Maig de 1990, 3'): no és el número
+    q=(q||"").replace(/((?:gener|febrer|mar[çc]|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre)\s+de)\s+(\d{4})/gi,"$1_$2").replace(/([a-zA-ZÀ-ÿ])(\d)/g,"$1 $2").replace(/\b\d{5}\b/g," ").replace(/\s+/g," ").replace(/ ,/g,",");
+    // sense número: s/n, s.n., sn, s n
+    var sn=q.match(/^(.*?)[\s,]+(?:s\s?\/\s?n|s\.\s?n\.?|sn|s n|sin n[uú]mero|sense n[uú]mero)(?=[\s,.]|$)[\s,.]*(.*)$/i);
+    if(sn && sn[1].trim()) return {street:sn[1].replace(/[\s,]+$/,""),num:0,sn:true,lletra:"",muni:treuDespres((sn[2]||"").trim())||null};
+    var m=q.match(/^(.*?)[\s,]+(?:n[ºo°.]?\s*)?(\d{1,4})(?!\s*(?:d['’]\s*|de\s+)(?:gener|febrer|mar[çc]|abril|maig|juny|juliol|agost|setembre|octubre|novembre|desembre))(?:\s*[-–]\s*(\d{1,4}))?(?:\s?([a-zA-Z])(?![a-zA-ZÀ-ÿ']))?(?:[\s,]+(.*))?$/i);
+    if(m && m[1].trim()) return {street:m[1].replace(/[\s,]+$/,""),num:parseInt(m[2],10),num2:m[3]?parseInt(m[3],10):null,
+      lletra:(m[4]||"").toUpperCase(),muni:treuDespres((m[5]||"").trim())||null};
+    var c=q.indexOf(",");
+    if(c>0 && q.slice(c+1).trim()) return {street:q.slice(0,c).trim(),num:null,muni:q.slice(c+1).trim()};
+    return {street:q.replace(/[\s,]+$/,""),num:null,muni:null};
+  }
+  // 'San Juan', 'Nueva Zelanda': es busca amb els àlies (san -> sant) i també tal com està escrit
+  function search(q,filter){
+    var r=search1(q,filter,false); if(alies(q)===norm(q)) return r;
+    // el nom tal com està escrit va davant si coincideix exactament ('Carrer Iglesia')
+    var r2=search1(q,filter,true), f=norm(q);
+    return r2.filter(function(x){return x.full===f}).concat(r).concat(r2).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,8);
+  }
+  function search1(q,filter,raw){
+    var tw=tipusDe(q); if(!raw) q=alies(q);
+    var k=key(q), f=norm(q); if(!f) return [];
+    var toks=(k||f).split(" "), out=[], set=null;
+    if(filter){set={};filter.forEach(function(x){set[x]=1})}
+    for(var i=0;i<streets.length;i++){
+      var s=streets[i]; if(set&&!set[s.mi]) continue;
+      var words=s.w||(s.w=s.full.split(" ")), ok=true;
+      for(var j=0;j<toks.length&&ok;j++){
+        var t=toks[j], t2=t.replace(/(.)ll/g,"$1l"), hit=false;
+        for(var w=0;w<words.length;w++){ if(words[w].indexOf(t)===0||(t2!==t&&words[w].indexOf(t2)===0)){hit=true;break} }
+        ok=hit;
+      }
+      if(!ok) continue;
+      out.push([(s.k.indexOf(k)===0?0:(s.full.indexOf(f)===0?1:2))+(tw&&s.full.indexOf(tw)!==0?3:0),s]);
+    }
+    out.sort(function(a,b){return (a[1].sc-b[1].sc)||(a[1].mi!==0)-(b[1].mi!==0)||a[0]-b[0]||a[1].k.length-b[1].k.length||a[1].k.localeCompare(b[1].k)||a[1].mi-b[1].mi});
+    return out.slice(0,8).map(function(x){return x[1]});
+  }
+  // Interpreta el text: carrer, número i, si n'hi ha, municipi
+  function interpret(q){
+    var p=parse(q), filter=null, street=p.street;
+    if(p.muni){ filter=findMuni(emd(p.muni),false); if(!filter.length) return {p:p,list:[],badMuni:p.muni}; }
+    else {
+      var ws=street.split(/\s+/);
+      for(var n=Math.min(4,ws.length-1);n>=1&&!filter;n--){
+        var f=findMuni(ws.slice(-n).join(" "),true);
+        if(f&&f.length){ var st=ws.slice(0,-n).join(" "), l=search(st,f); if(l.length){ street=st; filter=f; } }
+      }
+    }
+    if(!filter){
+      // 'Pals, carrer Major 3': municipi al principi
+      var wf=street.replace(/,/g," ").split(/\s+/);
+      for(var n2=Math.min(4,wf.length-1);n2>=1&&!filter;n2--){
+        var f2=findMuni(wf.slice(0,n2).join(" "),true);
+        if(f2&&f2.length){ var st2=wf.slice(n2).join(" "), l2=search(st2,f2); if(l2.length){ street=st2; filter=f2; } }
+      }
+    }
+    var list=search(street,filter);
+    if(!filter&&!list.length){
+      // municipi a mig escriure: 'ramon muntaner sant' -> municipis que comencen per 'sant'
+      var wp=street.split(/\s+/);
+      for(var n3=Math.min(4,wp.length-1);n3>=1&&!list.length;n3--){
+        var f3=findMuni(wp.slice(-n3).join(" "),false);
+        if(f3&&f3.length){ var l3=search(wp.slice(0,-n3).join(" "),f3); if(l3.length){ street=wp.slice(0,-n3).join(" "); filter=f3; list=l3; } }
+      }
+    }
+    return {p:p,street:street,list:list};
+  }
+  function hilite(name,q){
+    var k=(key(q)||norm(q)).split(" ")[0]; if(!k) return esc(name);
+    var n=norm(name), i=(" "+n).indexOf(" "+k);
+    if(i<0||n.length!==name.length) return esc(name);
+    return esc(name.slice(0,i))+"<b>"+esc(name.slice(i,i+k.length))+"</b>"+esc(name.slice(i+k.length));
+  }
+  function trams(s){var d=M[muniOf(s).code];return d?d.carrers[s.pos][1]:null}
+  function lloc(s,num){
+    var mu=muniOf(s); if(s.sc) return "Casa o finca sense carrer · "+mu.name;
+    if(mu.code!=="019") return mu.name;
+    var t=trams(s), ds=[]; if(!t) return "Barcelona";
+    if(typeof num==="number"&&num>0) seccions(t,num).forEach(function(k){var d=dName("019",k);if(ds.indexOf(d)<0)ds.push(d)});
+    if(!ds.length) t.forEach(function(r){var d=dName("019",r[3]);if(ds.indexOf(d)<0)ds.push(d)});
+    return "Barcelona · "+(ds.length>2?ds.slice(0,2).join(" · ")+"…":ds.join(" · "));
+  }
+  function render(){
+    if(!IDX) return;
+    var r=interpret(inC.value); curNum=r.p.sn?"s/n":r.p.num; list=r.list; act=-1;
+    if(!r.p.street.trim()){close();return}
+    if(r.badMuni){sug.innerHTML='<li class="none">No trobem el municipi «'+esc(r.badMuni)+'» a Catalunya.</li>';open();return}
+    if(!list.length){sug.innerHTML='<li class="none">No trobem aquest carrer a Catalunya.</li>';open();return}
+    sug.innerHTML=list.map(function(s,i){return '<li role="option" data-i="'+i+'">'+hilite(s.n,r.street)+(curNum&&!s.sc?', '+curNum:'')+'<small>'+esc(lloc(s,curNum))+'</small></li>'}).join("");
+    open();
+  }
+  function open(){sug.classList.add("on");inC.setAttribute("aria-expanded","true")}
+  function close(){sug.classList.remove("on");inC.setAttribute("aria-expanded","false")}
+  function valor(s,num){var mu=muniOf(s);if(s.sc) return s.n+(mu.code!=="019"?", "+mu.name:"");return s.n+", "+(num?num:"")+(mu.code!=="019"&&num?", "+mu.name:"")}
+  function pick(i){
+    chosen=list[i]; clearErr(); close(); carrega(muniOf(chosen).code);
+    if(chosen.sc){ inC.value=valor(chosen); inC.classList.add("ok"); inG.focus(); return; }
+    if(curNum){ inC.value=valor(chosen,curNum); inC.classList.add("ok"); inG.focus(); }
+    else { inC.value=valor(chosen,null); inC.focus(); try{inC.setSelectionRange(inC.value.length,inC.value.length)}catch(e){} inC.placeholder="Ara afegeix el número del portal"; }
+  }
+  inC.addEventListener("input",function(){
+    var p=parse(inC.value);
+    if(chosen && chosen.sc && inC.value===valor(chosen)) return;
+    if(chosen && norm(p.street)===norm(chosen.n)){ curNum=p.sn?"s/n":p.num; inC.classList.toggle("ok",!!curNum); if(!curNum) render(); else close(); return; }
+    chosen=null;inC.classList.remove("ok");render();
+  });
+  inC.addEventListener("focus",function(){if(inC.value&&!chosen) render()});
+  inC.addEventListener("keydown",function(e){
+    if(!sug.classList.contains("on")||!list.length) return;
+    if(e.key==="ArrowDown"){act=Math.min(act+1,list.length-1);mark();e.preventDefault()}
+    else if(e.key==="ArrowUp"){act=Math.max(act-1,0);mark();e.preventDefault()}
+    else if(e.key==="Enter"){pick(act<0?0:act);e.preventDefault()}
+    else if(e.key==="Escape"){close()}
+  });
+  function mark(){[].forEach.call(sug.children,function(li,i){li.classList.toggle("act",i===act)})}
+  sug.addEventListener("mousedown",function(e){var li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
+  document.addEventListener("click",function(e){if(e.target!==inC && !e.target.closest("#sug")) close()});
+  inC.addEventListener("blur",function(){setTimeout(close,150)});
+
+  // Només una lletra a la casella de la inicial
+  inG.addEventListener("input",function(){ var v=inG.value.replace(/[^A-Za-zÀ-ÿÑñÇç]/g,"").slice(0,1).toUpperCase(); if(v!==inG.value) inG.value=v; });
+  // Lletra del primer cognom
+  function inicial(c){
+    var n=(c||"").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    var m=n.match(/[A-ZÑÇ]/); if(!m) return "";
+    var l=m[0]; if(l==="Ç") l="C";
+    return l;
+  }
+  function inRange(l,a,b){ if(l==="Ñ") l="N\uFFFF"; return l>=a && l<=b }
+  // Portal = número + lletra opcional (79 < 79 A < 79 B < 80). Els trams poden començar o acabar en lletra.
+  function cmpP(n1,l1,n2,l2){ return n1-n2 || (l1<l2?-1:(l1>l2?1:0)) }
+  function seccions(t,n,lt){
+    lt=lt||""; var odd=n%2===1, hits=[];
+    for(var i=0;i<t.length;i++){var r=t[i];
+      if(cmpP(n,lt,r[0],r[4]||"")>=0&&cmpP(n,lt,r[1],r[5]||"")<=0&&(r[2]===0||(r[2]===1&&odd)||(r[2]===2&&!odd))&&hits.indexOf(r[3])<0) hits.push(r[3]);}
+    // amb una lletra que el cens no té, es busca el número sol
+    if(!hits.length&&lt) return seccions(t,n,"");
+    // número que al cens només surt amb lletra (només hi ha el 25 A): es busca sense mirar lletres
+    if(!hits.length&&lt!==null) return seccionsSenseLletra(t,n);
+    return hits;
+  }
+  function seccionsSenseLletra(t,n){
+    var odd=n%2===1, hits=[];
+    for(var i=0;i<t.length;i++){var r=t[i];
+      if(n>=r[0]&&n<=r[1]&&(r[2]===0||(r[2]===1&&odd)||(r[2]===2&&!odd))&&hits.indexOf(r[3])<0) hits.push(r[3]);}
+    return hits;
+  }
+  function veins(t,n){ // seccions dels trams més propers, mateixa paritat
+    var odd=n%2===1, best={};
+    t.forEach(function(r){ if(n>0 && r[2]!==0 && (r[2]===1)!==odd) return;
+      var d=n<r[0]?r[0]-n:(n>r[1]?n-r[1]:0); if(best[r[3]]===undefined||d<best[r[3]]) best[r[3]]=d;});
+    return Object.keys(best).sort(function(a,b){return best[a]-best[b]}).slice(0,3);
+  }
+  function mesaFor(d,sec,l){
+    var ms=d.seccions[sec]; if(!ms) return null;
+    if(ms.length===1) return ms[0];
+    for(var i=0;i<ms.length;i++) if(inRange(l,ms[i][1],ms[i][2])) return ms[i];
+    // Ñ: si cap mesa la inclou (p. ex. G-N i O-Z), compta com a N
+    if(l==="Ñ") return mesaFor(d,sec,"N");
+    return null;
+  }
+
+  $("f").addEventListener("submit",function(e){
+    e.preventDefault(); clearErr(); close();
+    if(!IDX){showErr("Encara s'estan carregant les dades. Espera un moment.");return}
+    var r=interpret(inC.value), pq=r.p;
+    // casa sense carrer triada de la llista: no cal número
+    if(chosen && chosen.sc && inC.value!==valor(chosen)) chosen=null;
+    var sense=chosen&&chosen.sc;
+    if(sense){ r.badMuni=null; pq={street:chosen.n,num:0}; }
+    if(!pq.street.trim()){showErr("Escriu l'adreça, per exemple: carrer Muntaner, 240.");inC.focus();return}
+    if(r.badMuni){showErr("No trobem el municipi «"+esc(r.badMuni)+"». <b>Aquest cercador només funciona per a Catalunya.</b>");inC.focus();return}
+    if(!chosen){ var s=r.list; if(!s.length){showErr("<b>No trobem aquesta adreça a Catalunya.</b> Revisa com l'has escrit i afegeix el municipi al final.");inC.focus();return}
+      // nom exacte: es tria sol, tret que sigui una casa sense carrer i hi hagi altres opcions (llavors tria la persona)
+      var ex=s.filter(function(x){return x.full===norm(alies(r.street))});
+      // sense municipi, Barcelona va davant: si el primer és el mateix carrer de Barcelona escrit diferent
+      // ('Carrer de Descartes' = 'Carrer Descartes'), guanya a un nom exacte d'un altre municipi
+      var k0=key(alies(r.street)), primer=!s[0].sc&&key(s[0].n)===k0&&muniOf(s[0]).code==="019"&&muniOf(ex[0]||s[0]).code!=="019";
+      if(s.length===1) chosen=s[0];
+      else if(ex.length===1){ if(!ex[0].sc) chosen=primer?s[0]:ex[0]; }
+      else if(key(s[0].n)===k0) chosen=s[0];
+      if(chosen&&chosen.sc){ sense=true; pq={street:chosen.n,num:0}; } }
+    if(!chosen){showErr("Tria el carrer de la llista que apareix mentre escrius.");inC.focus();render();return}
+    var n=(sense||pq.sn)?0:pq.num, lt=sense?"":(pq.lletra||""), n2=sense?null:(pq.num2||null);
+    var l=inicial(inG.value);
+    var s0=chosen, code=muniOf(s0).code;
+    function senseNum(){showErr("Afegeix el número del portal, per exemple: "+esc(chosen.n)+", 12.");inC.focus()}
+    if(n==null&&M[code]&&!nomesSN(M[code].carrers[s0.pos][1])){senseNum();return}
+    if(!l){showErr("Escriu la inicial del teu primer cognom (només la primera lletra).");inG.focus();return}
+    carrega(code).then(function(d){
+      var t=d.carrers[s0.pos][1];
+      // carrer escrit sense número que només té portals sense número
+      if(n==null){ if(!nomesSN(t)) return senseNum(); n=0; }
+      var hits=seccions(t,n,lt);
+      // 240-242: també el segon número
+      if(n2) seccions(t,n2).forEach(function(k){if(hits.indexOf(k)<0)hits.push(k)});
+      var adr=esc(s0.n)+(s0.sc?"":(n===0?", s/n":", "+n+(lt?" "+lt:"")+(n2?"-"+n2:"")));
+      if(!hits.length) return showNone(code,adr,veins(t,n),l);
+      if(hits.length>1) return showNone(code,adr,hits,l,"multi");
+      var sec=hits[0];
+      if(!d.seccions[sec]){
+        var parts=Object.keys(d.seccions).filter(function(k){return k.indexOf(sec+"-")===0});
+        return showNone(code,adr,parts,l,true);
+      }
+      var m=mesaFor(d,sec,l); if(!m){showErr("No trobem la mesa per a aquesta secció.");return}
+      card(code,sec,m,'<p class="where">Per a <b>'+adr+(code!=="019"?" ("+esc(muniOf(s0).name)+")":"")+'</b>'+(m[0]==="U"?'':' · cognom per <b>'+esc(l)+'</b>')+'</p>',true);
+    }).catch(function(){showErr("No s'han pogut carregar les dades d'aquest municipi. Torna-ho a provar.")});
+  });
+
+  function muniName(code){for(var i=0;i<MUNIS.length;i++) if(MUNIS[i].code===code) return MUNIS[i].name; return ""}
+  function maps(code,loc){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(loc[0]+", "+loc[1]+", "+loc[2]+" "+muniName(code))}
+  function secNum(k){return String(k).split("-")[1]}
+  function dName(code,k){
+    if(code!=="019"){
+      var dd={}; Object.keys((M[code]||{}).seccions||{}).forEach(function(x){dd[x.split("-")[0]]=1});
+      return muniName(code)+(Object.keys(dd).length>1?" · Districte "+String(k).split("-")[0]:"");
+    }
+    var d=String(k).split("-")[0], ds=M["019"]&&M["019"].districtes;
+    return (ds&&ds[d])||("Districte "+d);
+  }
+  // Enllaç per al QR: només municipi, secció i mesa, cap dada personal
+  function link(code,sec,m){return location.origin+location.pathname+"?mu="+code+"&s="+encodeURIComponent(sec)+"&m="+encodeURIComponent(m[0])}
+  function card(code,sec,m,head,withQr){
+    var d=M[code], loc=d.locals[m[3]], unica=m[0]==="U", sn=secNum(sec);
+    res.innerHTML=head+
+      '<div class="vot"><div class="dist">'+esc(dName(code,sec))+'</div><div class="grid">'+
+        '<div class="t"><div class="l">Secció</div><div class="n">'+esc(sn)+'</div></div>'+
+        '<div class="t m"><div class="l">Mesa</div><div class="n'+(unica?' sm':'')+'">'+(unica?'Única':esc(m[0]))+'</div></div></div>'+
+        (unica?'':'<div class="c">Cognoms de la <b>'+esc(m[1])+'</b> a la <b>'+esc(m[2])+'</b></div>')+'</div>'+
+      '<div class="local"><div class="k">Col·legi electoral</div><div class="nom">'+esc(loc[0])+'</div><div class="adr">'+esc(loc[1])+' · '+esc(loc[2])+' '+esc(muniName(code))+'</div></div>'+
+      '<div class="acts">'+
+        '<a class="a p'+(withQr?'':' w')+'" href="'+maps(code,loc)+'" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Com arribar-hi</a>'+
+        (withQr?'<button class="a s" type="button" id="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Comparteix</button>'+shareBox(link(code,sec,m),shareTxt(code,sec,m)):'')+
+      '</div>'+
+      '<button class="lnk" type="button" id="again">'+(withQr?'Nova cerca':'Busca una altra adreça')+'</button>'+
+      '<p class="note">Cerca feta per adreça censal. En cas de dubte, consulta la teva targeta censal o fonts oficials.<br>No es recullen dades personals.</p>';
+    reveal();
+    if(withQr) wireShare(link(code,sec,m),shareTxt(code,sec,m));
+  }
+  // Obertura des del QR: ?mu=019&s=5-10&m=B (sense mu = Barcelona)
+  function fromUrl(){
+    try{
+      var q=new URLSearchParams(location.search), code=q.get("mu")||"019", sec=q.get("s"), mm=q.get("m");
+      if(!sec||!mm||!/^(\d{3}|\d{5})$/.test(code)) return;
+      carrega(code).then(function(d){
+        if(!d.seccions[sec]) return;
+        var m=d.seccions[sec].filter(function(x){return x[0]===mm})[0]; if(!m) return;
+        card(code,sec,m,'<p class="where" style="font-size:18px"><b>Aquí és on has d\'anar a votar el 29N:</b></p>',false);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function nomesSN(t){ return t.length>0 && t.every(function(r){return r[0]===0&&r[1]===0}) }
+  function showNone(code,adr,v,l,partida){
+    var d=M[code], multi=partida==="multi";
+    // una secció partida en subseccions: totes les parts
+    var v2=[]; v.forEach(function(sec){ if(d.seccions[sec]) v2.push(sec); else Object.keys(d.seccions).forEach(function(k){if(k.indexOf(sec+"-")===0&&v2.indexOf(k)<0)v2.push(k)}) });
+    var opts=v2.map(function(sec){var m=mesaFor(d,sec,l);if(!m)return "";var loc=d.locals[m[3]];
+      return '<li>Secció '+esc(secNum(sec))+(m[0]==="U"?"":" · Mesa "+esc(m[0]))+': <b>'+esc(loc[0])+'</b>, '+esc(loc[1])+'</li>'}).join("");
+    res.innerHTML='<p class="where">Per a <b>'+adr+(code!=="019"?" ("+esc(muniName(code))+")":"")+'</b></p>'+
+      '<div class="err on" style="margin:0">'+(multi?"Al cens electoral aquest portal surt en més d'una secció i no podem saber amb seguretat quina et toca. Consulta la teva targeta censal.":partida?"Aquesta secció està partida en zones i no podem saber amb seguretat quina et toca. Consulta la teva targeta censal.":"No trobem aquest número exacte al cens electoral (pot ser que no hi visqui ningú censat).")+'</div>'+
+      (opts?'<div class="alt">'+(multi||partida?"Les opcions possibles són:":"Els portals més propers del mateix costat voten a:")+'<ul>'+opts+'</ul></div>':'')+
+      '<div class="acts"><button class="a p" type="button" id="again">Nova cerca</button></div>'+
+      '<p class="note">Cerca feta per adreça censal. En cas de dubte, consulta la teva targeta censal o fonts oficials.<br>No es recullen dades personals.</p>';
+    reveal();
+  }
+  function shareBox(url,txt){
+    var svg=""; try{ var q=qrcode(0,"M"); q.addData(url); q.make(); svg=q.createSvgTag({cellSize:4,margin:0,scalable:true}); }catch(e){}
+    return '<div class="sh" id="sh" hidden>'+
+      '<div class="tabs" role="tablist"><button type="button" class="tab on" data-t="ln">Enllaç</button><button type="button" class="tab" data-t="qr">Codi QR</button></div>'+
+      '<div class="pane" data-p="ln"><div class="url">'+esc(url)+'</div>'+
+        '<div class="row2">'+(navigator.share?'<button type="button" class="a" id="nat">Envia…</button>':'')+
+        '<a class="a" href="https://api.whatsapp.com/send?text='+encodeURIComponent(txt+"\n"+url)+'">WhatsApp</a>'+
+        '<button type="button" class="a" id="copy">Copia</button></div></div>'+
+      '<div class="pane" data-p="qr" hidden><div class="qrimg" role="img" aria-label="Codi QR">'+svg+'</div><p>Escaneja\'l amb la càmera del mòbil.</p></div>'+
+    '</div>';
+  }
+  function shareTxt(code,sec,m){
+    var loc=M[code].locals[m[3]];
+    return "🗳️ On has d'anar a votar el 29N:\n"+"Secció "+secNum(sec)+" · "+(m[0]==="U"?"Mesa única":"Mesa "+m[0])+"\n"+loc[0]+"\n"+loc[1]+" ("+loc[2]+" "+muniName(code)+")\n";
+  }
+  function wireShare(url,txt){
+    var b=$("share"); if(!b) return; var sh=$("sh");
+    b.addEventListener("click",function(){sh.hidden=!sh.hidden; if(!sh.hidden) sh.scrollIntoView({behavior:"smooth",block:"center"})});
+    [].forEach.call(sh.querySelectorAll(".tab"),function(t){t.addEventListener("click",function(){
+      [].forEach.call(sh.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x===t)});
+      [].forEach.call(sh.querySelectorAll(".pane"),function(p){p.hidden=p.dataset.p!==t.dataset.t});
+    })});
+    var nat=$("nat"); if(nat) nat.addEventListener("click",function(){navigator.share({title:"On voto el 29N?",text:txt,url:url}).catch(function(){})});
+    $("copy").addEventListener("click",function(){var c=this;
+      (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){c.textContent="Copiat!"},function(){c.textContent="No s'ha pogut copiar"});
+      setTimeout(function(){c.textContent="Copia"},2000)});
+  }
+  function reveal(){
+    document.body.classList.add("amb-res"); res.classList.add("on");
+    $("again").addEventListener("click",function(){if(location.search)history.replaceState(null,"",location.pathname);res.classList.remove("on");document.body.classList.remove("amb-res");inC.value="";chosen=null;inC.classList.remove("ok");inC.placeholder=exemple();inG.value="";inC.focus();window.scrollTo({top:0,behavior:"smooth"})});
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+})();
+</script>
+</body>
+</html>
